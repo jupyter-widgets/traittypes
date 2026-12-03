@@ -166,9 +166,9 @@ class TestSeries(TestCase):
             c = Series([])
             d = Series(Undefined)
         foo = Foo()
-        self.assertTrue(foo.a.equals(pd.Series()))
+        self.assertTrue(foo.a.equals(pd.Series(dtype=np.float64)))
         self.assertTrue(foo.b is None)
-        self.assertTrue(foo.c.equals(pd.Series([])))
+        self.assertTrue(foo.c.equals(pd.Series([], dtype=np.float64)))
         self.assertTrue(foo.d is Undefined)
 
     def test_allow_none(self):
